@@ -4,8 +4,12 @@ import com.vikashportfolio.journalApp.entity.JournalEntry;
 import com.vikashportfolio.journalApp.entity.UserEntity;
 import com.vikashportfolio.journalApp.repository.JournalEntryRepo;
 import com.vikashportfolio.journalApp.repository.UserRepo;
+import lombok.extern.slf4j.Slf4j;
+import lombok.extern.slf4j.XSlf4j;
 import org.apache.catalina.User;
 import org.bson.types.ObjectId;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,11 +20,14 @@ import java.util.List;
 import java.util.Optional;
 
 @Component
+@Slf4j
 public class JournalEntryService {
     @Autowired
     private JournalEntryRepo journalEntryRepo;
     @Autowired
     private UserRepo userRepo;
+
+//    private final static Logger logger = LoggerFactory.getLogger(JournalEntryService.class);
 
 //    @Transactional
     public void saveEntry(JournalEntry entry, String userName){
@@ -42,6 +49,7 @@ public class JournalEntryService {
 
         user.getJournalEntries().add(savedJournalEntry);
 
+        log.info("user saved successfully");
         userRepo.save(user);
     }
 
