@@ -1,5 +1,7 @@
 package com.vikashportfolio.journalApp.controller;
 
+import com.vikashportfolio.journalApp.api.response.WheatherResponse;
+import com.vikashportfolio.journalApp.dto.response.PostResponse;
 import com.vikashportfolio.journalApp.entity.UserEntity;
 import com.vikashportfolio.journalApp.service.UserService;
 import org.bson.types.ObjectId;
@@ -42,7 +44,19 @@ public class UserController {
 //        List<UserEntity> allUsers = userService.getAllUsers();
 //        return new ResponseEntity<>(allUsers, HttpStatus.OK);
 //    }
-    
+
+    @GetMapping("/greet")
+    public ResponseEntity<WheatherResponse> greet() {
+        WheatherResponse response = userService.greet();
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/post")
+    public  ResponseEntity<PostResponse> post(){
+        PostResponse res = userService.createPost();
+        return ResponseEntity.ok(res);
+    }
+
     
 }
 
