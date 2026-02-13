@@ -28,4 +28,12 @@ public class UserEntity {
     private List<JournalEntry> journalEntries = new ArrayList<>();
     private String role;
 
+    @Override
+    public String toString() {
+        return "UserEntity{" +
+                "id='" + id + '\'' +
+                ", userName='" + userName + '\'' +
+                '}';
+    }
+
 }
